@@ -16,11 +16,12 @@ const WordnikDefinition = z.object({
 const WordnikResponse = z.array(WordnikDefinition);
 type WordnikDefinition = z.infer<typeof WordnikDefinition>;
 
-const stripMarkup = (s: string) =>
-  s
+const stripMarkup = (str: string) => {
+  return str
     .replace(/<[^>]+>/g, "")
     .replace(/\s+/g, " ")
     .trim();
+};
 const api = `https://api.wordnik.com/v4/word.json`;
 
 export class WordnikSource implements Source<"wordnik"> {
