@@ -35,3 +35,6 @@ run = "bun run vercel dev"
 
 [tasks.deploy]
 run = "bun run vercel --prod"
+
+[tasks.firewall]
+run = "bun scripts/firewall.ts"
