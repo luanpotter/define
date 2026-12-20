@@ -8,9 +8,9 @@ app.get("/", (c) => c.text("Hello, hono!"));
 app.get("/echo", (c) => {
   const message = c.req.query("message");
   if (!message) {
-    return c.text("Missing `message` query parameter", 400);
+    return c.json({ error: "Missing `message` query parameter" }, 400);
   }
-  return c.text(message);
+  return c.json({ message });
 });
 
 export default app;
