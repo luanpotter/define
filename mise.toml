@@ -24,6 +24,9 @@ run = [
 ]
 depends_post = ["check"]
 
+[tasks.vercel]
+run = "bun run vercel"
+
 [tasks.dev]
 run = "bun run --hot src/index.ts"
 
