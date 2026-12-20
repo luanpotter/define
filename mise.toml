@@ -34,6 +34,7 @@ run = "bun run --hot src/index.ts"
 run = "bun run vercel dev"
 
 [tasks.deploy]
+depends = ["check"]
 run = "bun run vercel --prod"
 
 [tasks.firewall]

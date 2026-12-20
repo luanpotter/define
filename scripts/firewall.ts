@@ -2,7 +2,7 @@
 import { $ } from "bun";
 
 const name = "x-define-key";
-const key = process.env.DEFINE_SECRET;
+const key = process.env['DEFINE_SECRET'];
 if (!key) {
     throw new Error("DEFINE_SECRET is not set");
 }
