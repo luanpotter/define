@@ -1,6 +1,10 @@
 [tools]
 bun = "1.5.0"
 
+[tasks.clean]
+dir = "{{config_root}}"
+run = "rm -rf node_modules bun.lock .vercel/output"
+
 [tasks.install]
 run = "bun install --frozen-lockfile"
 
@@ -14,14 +18,17 @@ run = [
 
 [tasks.fix]
 depends = ["install"]
-run = ["bun lint --fix", "bun fmt src"]
+run = [
+    "bun lint --fix",
+    "bun fmt src",
+]
 depends_post = ["check"]
 
 [tasks.dev]
 run = "bun run --hot src/index.ts"
 
 [tasks."dev:vercel"]
-run = "vercel dev"
+run = "bun run vercel dev"
 
 [tasks.deploy]
-run = "vercel --prod"
+run = "bun run vercel --prod"
