@@ -1,15 +1,22 @@
 {
-  "dependencies": {},
+  "dependencies": {
+    "hono": "^5.0.3"
+  },
   "devDependencies": {
-    "vercel": "69.5.1",
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/node": "^26.6.12",
+    "vercel": "69.5.1"
   },
   "name": "define",
   "module": "index.ts",
   "type": "module",
   "private": true,
   "scripts": {
-    "typecheck": "bun check"
+    "typecheck": "bun check",
+    "dev": "bun run --hot src/index.ts",
+    "dev:vercel": "vercel dev",
+    "deploy": "vercel",
+    "deploy:prod": "vercel --prod"
   },
   "peerDependencies": {
     "typescript": "^7"
