@@ -1,0 +1,17 @@
+{
+  "dependencies": {},
+  "devDependencies": {
+    "vercel": "69.5.1",
+    "@types/bun": "latest"
+  },
+  "name": "define",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "bun check"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}
