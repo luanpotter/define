@@ -42,17 +42,16 @@ export class WordnikSource implements Source<"wordnik"> {
 
     try {
       const response = await this.fetch(url);
-      const words = response.map((d) => {
+      const entries = response.map((d) => {
         return {
           definition: stripMarkup(d.text ?? ""),
           dictionary: d.sourceDictionary ?? "Wordnik",
         };
       });
-      const entry = words[0];
-      if (!entry) {
+      if (entries.length === 0) {
         return { kind: "failure", message: "No definitions found" };
       }
-      return { kind: "success", entry };
+      return { kind: "success", entries };
     } catch (error) {
       console.error("Wordnik lookup failed:", error);
       return { kind: "failure", message: (error as Error).message };

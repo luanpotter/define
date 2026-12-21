@@ -1,7 +1,29 @@
+import type { Lookup } from "../data/lookup.js";
+import { LlmSource } from "./llm.js";
 import { WordnikSource } from "./wordnik.js";
 
 const wordnik = new WordnikSource();
+const llm = new LlmSource();
 
-export const Sources = {
-  [wordnik.id]: wordnik,
-};
+const sources = [wordnik, llm];
+
+export const Sources = Object.fromEntries(
+  sources.map((source) => [source.id, source]),
+);
+
+export async function lookup(word: string): Promise<Lookup> {
+  const results = await Promise.all(
+    sources.map((source) => source.lookup(word)),
+  );
+  const successes = results.filter((result) => result.kind === "success");
+  if (successes.length === 0) {
+    const failures = results.filter((result) => result.kind === "failure");
+    throw new Error(
+      `All sources failed to lookup word: ${word}. Failures: ${JSON.stringify(failures)}`,
+    );
+  }
+  return {
+    kind: "success",
+    entries: successes.flatMap((result) => result.entries),
+  };
+}
