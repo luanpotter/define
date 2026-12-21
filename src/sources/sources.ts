@@ -1,11 +1,13 @@
 import type { Lookup } from "../data/lookup.js";
-import { LlmSource } from "./llm.js";
 import { WordnikSource } from "./wordnik.js";
+import { MerriamWebsterSource } from "./merriam.js";
+import { LlmSource } from "./llm.js";
 
 const wordnik = new WordnikSource();
+const merriam = new MerriamWebsterSource();
 const llm = new LlmSource();
 
-const sources = [wordnik, llm];
+const sources = [wordnik, merriam, llm];
 
 export const Sources = Object.fromEntries(
   sources.map((source) => [source.id, source]),

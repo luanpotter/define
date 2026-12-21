@@ -1,6 +1,6 @@
 import type { Lookup } from "../data/lookup.js";
 import { Secrets } from "../secrets.js";
-import type { Source } from "./source.js";
+import { HttpSource } from "./source.js";
 
 import { z } from "zod";
 
@@ -24,7 +24,7 @@ const stripMarkup = (str: string) => {
 };
 const api = `https://api.wordnik.com/v4/word.json`;
 
-export class WordnikSource implements Source<"wordnik"> {
+export class WordnikSource extends HttpSource<"wordnik"> {
   readonly id = "wordnik" as const;
 
   async lookup(word: string): Promise<Lookup> {
@@ -41,7 +41,7 @@ export class WordnikSource implements Source<"wordnik"> {
     }).toString();
 
     try {
-      const response = await this.fetch(url);
+      const response = await this.fetch(url, WordnikResponse);
       const entries = response.map((d) => {
         return {
           definition: stripMarkup(d.text ?? ""),
@@ -56,18 +56,5 @@ export class WordnikSource implements Source<"wordnik"> {
       console.error("Wordnik lookup failed:", error);
       return { kind: "failure", message: (error as Error).message };
     }
-  }
-
-  private async fetch(url: URL): Promise<WordnikDefinition[]> {
-    const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}`);
-    }
-    const data = await res.json();
-    const parsed = WordnikResponse.safeParse(data);
-    if (!parsed.success) {
-      throw new Error(`Failed to parse Wordnik response`);
-    }
-    return parsed.data;
   }
 }
